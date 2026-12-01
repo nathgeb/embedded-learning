@@ -31,3 +31,31 @@ Three differences between a pointer and refrence?
 -Pointer has its own memory adress, refrence is the same as the variable, pointer can point at nothing, refrence requires something to exist, a pointer can change its vaue, a refrence is permanent. 
 What does *c++ do?
 -it grabs value where c points, then increments where c points. 
+
+
+
+
+What does a raw array "decay" to when it's passed to a function, and why does that force you to pass the size?
+    it decays to a pointer to the first element, so i need to pass the size as the function doesn't know it
+Why did sizeof(arr) print 8 inside the function but 20 in main?
+    because in main the full size of the array is seen but in the function it's decayed to the pointer so the size of the pointer is printed
+Give the formula for an array's length using sizeof, and say where it does and doesn't work.
+    sizeof(array) / sizeof(array[0]), divides total bytes by bytes of one element, works wherever full array is seen, and doesnt work wherever array is decayed like a function it was passed into
+What is the third difference between a pointer and a reference (the one you missed at the warm-up)?
+    a pointer can be changed to point at something else and a refrence is locked to the variable it was set to at the start
+int& r = x; r = y; What actually happens?
+    r and x take y's value
+In the bool + out-parameter pattern, what does the return value mean, and where does the answer go?
+    answer goes into the refrence paramater
+If the function returns false, what should the caller do with the out-parameter?
+    ignore it
+Why is print(minOf(arr, n, holder), holder); unsafe?
+    because the print function takes holder's value before it is ran through minOf
+When do you pass by value, by const& and by &?
+    value for small things you just need to copy, constref for large things you dont want to change, ref for things you want to change
+Why is reading past the end of an array worse than a crash?
+    it doesnt show an error so it can go unnoticed
+Why is double((a+b)/2) still 1, and how do you write it correctly?
+    because its casting the already-truncated number to a double, to write correctly do double(a+b)/2 (or static_cast<double>)
+Why did minOf start with array[0] instead of 0?
+    because the minimum has to be somehting from the array why start with an arbitrary number

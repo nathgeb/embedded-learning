@@ -1,38 +1,37 @@
 #include <iostream>
 
-int minOf(const int* array, int size)
+bool minOf(const int* array, int size, int& result)
 {
-    int smallestValue;
-    if (size > 0)
-    {
-        smallestValue = array[0];
-    }
+    if (size <= 0)  {return false;}
 
-    for (int i = 0; i < size; i++)
+    int smallestValue = array[0];
+
+    for (int i = 1; i < size; i++)
     {
         if (array[i] < smallestValue)
         {
             smallestValue = array[i];
         }
     }
-    return smallestValue;
+    result = smallestValue;
+    return true;
 }
 
-int maxOf(const int* array, int size)
+bool maxOf(const int* array, int size, int& result)
 {
-    int biggestValue;
-    if (size > 0)
-    {
-        biggestValue = array[0];
-    }
-    for (int i = 0; i < size; i++)
+    if (size <= 0) {return false;}
+
+    int biggestValue = array[0];
+    
+    for (int i = 1; i < size; i++)
     {
         if (array[i] > biggestValue)
         {
             biggestValue = array[i];
         }
     }
-    return biggestValue;
+    result = biggestValue;
+    return true;
 }
 
 int countInRange(const int* array, int size, int low, int high)
@@ -49,15 +48,48 @@ int countInRange(const int* array, int size, int low, int high)
     return counter;
 }
 
+void print(bool exists, int value)
+{
+    if(exists)
+    {
+        std::cout << value << "\n";
+    }
+    else
+    {
+        std::cout << "no value\n";
+    }
+}
+
 int main()
 {
+    bool found;
+    int holder = 0;
+ 
+    found = minOf(nullptr, 0, holder);
+    print(found, holder); //expect no value
+
+    found = maxOf(nullptr, 0, holder);
+    print(found, holder); //expect no value
+
     int array[4] = {-1,-2,2,7};
-    std::cout << minOf(array, 4) << "\n"; //expect -2
-    std::cout << maxOf(array, 4) << "\n"; //expect 7
-    std::cout << countInRange(array, 4, 2, 7) << "\n"; //expect 2
+
+    int sizeA = sizeof(array) / sizeof(array[0]);
+
+    found = minOf(array, sizeA, holder); //expect -2
+    print(found,holder);
+
+    found = maxOf(array, sizeA,holder); //expect 7
+    print(found,holder);    
+
+    std::cout << countInRange(array, sizeA, 2, 7) << "\n"; //expect 2
 
     int negArray[3] = {-1, -2,-3};
-    std::cout << minOf(negArray, 4) << "\n"; //expect -3
-    std::cout << maxOf(negArray, 4) << "\n"; //expect -1
-    std::cout << countInRange(negArray, 4, 2, 7) << "\n"; //expect 0
+    int sizeB = sizeof(negArray) / sizeof(negArray[0]);
+
+    found = minOf(negArray, sizeB,holder); //expect -3
+    print(found, holder);
+    found = maxOf(negArray, sizeB,holder); //expect -1
+    print(found, holder);
+
+    std::cout << countInRange(negArray, sizeB, 2, 7) << "\n"; //expect 0
 }

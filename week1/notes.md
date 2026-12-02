@@ -59,3 +59,25 @@ Why is double((a+b)/2) still 1, and how do you write it correctly?
     because its casting the already-truncated number to a double, to write correctly do double(a+b)/2 (or static_cast<double>)
 Why did minOf start with array[0] instead of 0?
     because the minimum has to be somehting from the array why start with an arbitrary number
+
+
+int& r = b; r = a; Which variable changes, and does r now refer to a?
+    b gets the value of a, r still refers to b
+Pick the parameter type for each: printing a double, an int the function must give back, and a raw array it only reads.
+    double, int&, const int*
+When a bool + out-param function returns false, what's the rule for the caller? And what's the rule inside the function?
+    don't read the out param, inside the function don't write to the out param if eval to false
+In the rising-run problem, which two numbers do you track, and what does each one mean?
+    track the current rising run and the best, self descriptive
+When a run breaks, which of the two jobs happens sometimes, and which happens every time?
+    sometimes best is set to current, and current is always set to 1
+When a run breaks, why does current reset to 1 and not 0?
+    because a single element counts as 1 run
+Why do you need a check after the loop?
+    because if current never broke, best never took its value yet
+Your first pseudocode passed {1, 2, 3, 1, 2} but was wrong. What does that teach you about testing?
+    one passing test can hide many bugs so pick diff inputs designed to break the code
+Why shouldn't riseCheck print "no value" itself?
+    printing and calculating are diff jobs, it should stick to one job
+How do you test the empty case without int arr[0]? And where does std::size / sizeof work and not work?
+    by testing with nullptr and size 0, the size formula works where the array isn't decayed

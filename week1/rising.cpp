@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iterator>
 
 /**
  * make a bool function to take in an array, a size, and an out
@@ -12,12 +13,12 @@
  *     if rising:
  *         current++
  *     else:
- *         if current > best:
- *             best = current
+ *         if current > longest:
+ *             longest = current
  *         current = 1
  * 
- * if current > best , best = current
- * out = risingLength
+ * if current > longest , longest = current
+ * out = longest
  * return true
  */
 
@@ -57,9 +58,49 @@ bool riseCheck(const int* array, int size, int& out)
 int main()
 {
     int length = 0;
+
     int array[6] = {1, 2, 1, 2, 1, 2};
-    if(riseCheck(array,6,length))
+    if(riseCheck(array,std::size(array),length))
     {
-        std::cout << length;
+        std::cout << length << "\n";
     }
+    int array2[5] = {1, 2, 3, 1, 2};
+    if(riseCheck(array2,std::size(array2),length))
+    {
+        std::cout << length << "\n";
+    }
+    int array3[5] = {3, 1, 2, 3, 4};
+    if(riseCheck(array3,std::size(array3),length))
+    {
+        std::cout << length << "\n";
+    }
+    int array4[3] = {5, 4, 3};
+    if(riseCheck(array4,std::size(array4),length))
+    {
+        std::cout << length << "\n";
+    }
+    int array5[3] = {2, 2, 3};
+    if(riseCheck(array5,std::size(array5),length))
+    {
+        std::cout << length << "\n";
+    }
+
+    if(riseCheck(nullptr,0,length))
+    {
+        std::cout << length << "\n";
+    }
+    else
+    {
+    std::cout << "no value\n";
+    }
+    
+
+    /* test
+    {1, 2, 1, 2, 1, 2} -> 2
+    {1, 2, 3, 1, 2} → 3
+    {3, 1, 2, 3, 4} → 4
+    {1, 2, 1, 2, 1, 2} → 2
+    {2, 2, 3} → 2
+    size 0 → "no value"
+    */
 }
